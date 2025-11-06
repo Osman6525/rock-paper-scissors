@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Rock Paper Scissors — Neon Glass</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="iphone" role="application" aria-label="Rock Paper Scissors neon glass phone">
+    <div class="notch" aria-hidden="true"></div>
+
+    <div class="screen">
+      <header>
+        <div class="title">
+          <div class="logo">RPS</div>
+          <div>
+            <h1>Rock • Paper • Scissors</h1>
+            <div class="sub">Neon Glass • Vs Computer</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="small" for="bestOf">Best of</label>
+          <select id="bestOf" title="Best of rounds">
+            <option value="1">1</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+          </select>
+
+          <button id="reset" title="Reset scores">Reset</button>
+        </div>
+      </header>
+
+      <main class="card" role="main" aria-label="game area">
+        <section class="play-area">
+          <div class="hud">
+            <div class="scoreboard">
+              <div class="player chip">You: <span id="playerScore">0</span></div>
+              <div class="chip tie">Ties: <span id="tieScore">0</span></div>
+              <div class="comp chip">Computer: <span id="compScore">0</span></div>
+            </div>
+            <div id="roundInfo" class="round">Round 1 • First to 2 wins</div>
+          </div>
+
+          <div class="choices" id="choices" role="group" aria-label="Choose rock paper or scissors">
+            <button class="choice" data-move="rock" aria-label="Rock (press 1)">✊<span>Rock</span></button>
+            <button class="choice" data-move="paper" aria-label="Paper (press 2)">✋<span>Paper</span></button>
+            <button class="choice" data-move="scissors" aria-label="Scissors (press 3)">✌️<span>Scissors</span></button>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <div class="lastMoves">
+              <div class="you">You: <strong id="youMove">—</strong></div>
+              <div class="vs">vs</div>
+              <div class="compMove">Computer: <strong id="computerMove">—</strong></div>
+            </div>
+            <div class="message" id="message">Make your move</div>
+            <div class="history" id="history"></div>
+          </div>
+
+          <div class="tools">
+            <button id="undo" title="Undo last round">Undo</button>
+            <button id="newMatch" class="primary">New Match</button>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="sidebar">
+          <div class="settings">
+            <h3>Settings</h3>
+            <label class="small">AI Mode</label>
+            <select id="aiMode">
+              <option value="random" selected>Random</option>
+              <option value="biased">Biased (favours moves)</option>
+            </select>
+
+            <div style="margin-top:10px" class="small">Shortcuts: 1 = Rock, 2 = Paper, 3 = Scissors</div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <div>Made with ❤️ • <span id="ver">v1.0</span></div>
+        <div class="small">Tip: use keyboard (1/2/3) or click buttons</div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
